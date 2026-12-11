@@ -32,3 +32,12 @@ input[type=text], input[type=password], input[type=number], input[type=date], se
 .alert.gagal { background: #fdecea; color: #8a1c14; border: 1px solid #f3b9b4; }
 .badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #eceff1; }
 .badge.terbit { background: #e6f4ea; color: #1e6b34; }
+
+
+/* Praktikum 11 */
+input[type=email] { width: 320px; max-width: 100%; padding: 7px; border: 1px solid #b0bec5; border-radius: 4px; font-size: 14px; }
+.form-auth label { display: block; margin: 12px 0 4px; font-weight: bold; }
+.form-auth button { margin-top: 14px; }
+nav form { margin: 0; }
+nav .linkbtn { background: none; color: #b3261e; padding: 8px 10px; text-align: left; width: 100%; border-radius: 4px; }
+nav .linkbtn:hover { background: none; text-decoration: underline; }

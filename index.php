@@ -1,10 +1,11 @@
 <?php
 define('APP', true);
-session_start();
-ob_start(); // supaya modul bisa redirect setelah memproses form
+session_start();            // harus paling awal, sebelum ada output
+ob_start();                 // supaya modul bisa redirect setelah memproses form
 
 require_once __DIR__ . "/class/Database.php";
 require_once __DIR__ . "/class/Form.php";
+require_once __DIR__ . "/class/Auth.php";
 
 define('BASE_URL', rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/'));
 
@@ -33,20 +34,45 @@ $page     = $segments[1] ?? "index";
 
 // Whitelist route
 $routes = [
-    "barang/index"    => __DIR__ . "/module/barang/index.php",
-    "barang/tambah"   => __DIR__ . "/module/barang/tambah.php",
-    "barang/ubah"     => __DIR__ . "/module/barang/ubah.php",
-    "barang/hapus"    => __DIR__ . "/module/barang/hapus.php",
-    "artikel/index"   => __DIR__ . "/module/artikel/index.php",
-    "artikel/tambah"  => __DIR__ . "/module/artikel/tambah.php",
-    "artikel/ubah"    => __DIR__ . "/module/artikel/ubah.php",
-    "artikel/hapus"   => __DIR__ . "/module/artikel/hapus.php",
-    "kategori/index"  => __DIR__ . "/module/kategori/index.php",
-    "kategori/tambah" => __DIR__ . "/module/kategori/tambah.php",
-    "kategori/ubah"   => __DIR__ . "/module/kategori/ubah.php",
+    "barang/index"     => __DIR__ . "/module/barang/index.php",
+    "barang/tambah"    => __DIR__ . "/module/barang/tambah.php",
+    "barang/ubah"      => __DIR__ . "/module/barang/ubah.php",
+    "barang/hapus"     => __DIR__ . "/module/barang/hapus.php",
+    "artikel/index"    => __DIR__ . "/module/artikel/index.php",
+    "artikel/tambah"   => __DIR__ . "/module/artikel/tambah.php",
+    "artikel/ubah"     => __DIR__ . "/module/artikel/ubah.php",
+    "artikel/hapus"    => __DIR__ . "/module/artikel/hapus.php",
+    "kategori/index"   => __DIR__ . "/module/kategori/index.php",
+    "kategori/tambah"  => __DIR__ . "/module/kategori/tambah.php",
+    "kategori/ubah"    => __DIR__ . "/module/kategori/ubah.php",
+    // Praktikum 11
+    "auth/register"    => __DIR__ . "/module/auth/register.php",
+    "auth/login"       => __DIR__ . "/module/auth/login.php",
+    "auth/logout"      => __DIR__ . "/module/auth/logout.php",
+    "dashboard/index"  => __DIR__ . "/module/dashboard/index.php",
+    "dashboard/profil" => __DIR__ . "/module/dashboard/profil.php",
+    "admin/kelola"     => __DIR__ . "/module/admin/kelola.php",
 ];
 
+// Route yang hanya boleh dibuka setelah login
+$protectedRoutes = [
+    "dashboard/index", "dashboard/profil",
+    "barang/tambah", "barang/ubah", "barang/hapus",
+    "artikel/tambah", "artikel/ubah", "artikel/hapus",
+    "kategori/tambah", "kategori/ubah",
+];
+
+// Route yang hanya boleh dibuka role admin
+$adminRoutes = ["admin/kelola"];
+
 $routeKey = $module . "/" . $page;
+
+if (in_array($routeKey, $protectedRoutes, true)) {
+    Auth::requireLogin();
+}
+if (in_array($routeKey, $adminRoutes, true)) {
+    Auth::requireRole("admin");
+}
 
 include __DIR__ . "/template/header.php";
 if (count($segments) <= 2 && isset($routes[$routeKey])) {
