@@ -142,6 +142,24 @@ class Database
         $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
         return $stmt->execute();
     }
+        /* ---------- Praktikum 12: API ---------- */
+
+    // Semua artikel lengkap dengan isi dan nama kategori (untuk JSON)
+    public function getAllArticles()
+    {
+        return $this->fetchAll(
+            "SELECT a.id, a.judul, a.isi, a.kategori_id, k.nama AS kategori,
+                    a.status, a.tag, a.dibuat
+             FROM artikel a JOIN kategori k ON k.id = a.kategori_id
+             ORDER BY a.id DESC"
+        );
+    }
+
+    // ID dari INSERT terakhir pada koneksi ini
+    public function getLastId()
+    {
+        return $this->conn->insert_id;
+    }
     public function close()
     {
         $this->conn->close();
