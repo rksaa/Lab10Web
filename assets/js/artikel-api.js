@@ -110,4 +110,19 @@
     }
 
     document.addEventListener('DOMContentLoaded', loadArtikel);
+        // Menampilkan <b>...</b> sebagai huruf tebal tanpa innerHTML.
+    // Tag lain (misalnya <script>) tetap tampil sebagai teks biasa.
+    function isiTeksTebal(elemen, teks) {
+        elemen.replaceChildren();
+        teks.split(/(<b>.*?<\/b>)/gi).forEach((bagian) => {
+            const cocok = bagian.match(/^<b>(.*?)<\/b>$/i);
+            if (cocok) {
+                const tebal = document.createElement('strong');
+                tebal.textContent = cocok[1];
+                elemen.appendChild(tebal);
+            } else if (bagian !== '') {
+                elemen.appendChild(document.createTextNode(bagian));
+            }
+        });
+    }
 })();
