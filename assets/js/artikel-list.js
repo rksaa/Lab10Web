@@ -33,6 +33,13 @@ function render(items, p) {
     const no = (p.current_page - 1) * p.per_page + i + 1;
     [no, a.judul, a.kategori, a.status, (a.tag || '').replaceAll(',', ', '), a.dibuat.slice(0, 10)]
       .forEach(v => tr.insertCell().textContent = v);
+
+    // Badge status
+    const badge = document.createElement('span');
+    badge.className = `badge ${a.status}`;
+    badge.textContent = a.status;
+    tr.cells[3].replaceChildren(badge);
+
     const aksi = tr.insertCell();
     aksi.className = 'aksi';
     const ubah = document.createElement('a');
@@ -43,7 +50,7 @@ function render(items, p) {
     hapus.querySelector('[name=id]').value = a.id;
     aksi.append(ubah, ' ', hapus);
   });
-
+  
   nav.replaceChildren();
   if (p.total_pages <= 1) return;
   const button = (text, target, disabled) => {
