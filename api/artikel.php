@@ -81,12 +81,16 @@ try {
     $db = new Database();
 
     /* ---------- GET: daftar atau satu artikel ---------- */
-    if ($method === 'GET') {
+        if ($method === 'GET') {
         if ($id === null) {
-            kirim(200, ['success' => true, 'data' => array_map('rapikan', $db->getAllArticles())]);
+            $semua = $db->getAllArticles();
+            if (!Auth::check()) {
+                $semua = array_values(array_filter($semua, fn($a) => $a['status'] === 'terbit'));
+            }
+            kirim(200, ['success' => true, 'data' => array_map('rapikan', $semua)]);
         }
         $artikel = $db->getArtikel($id);
-        if (!$artikel) {
+        if (!$artikel || (!Auth::check() && $artikel['status'] !== 'terbit')) {
             kirim(404, ['success' => false, 'message' => 'Artikel tidak ditemukan']);
         }
         kirim(200, ['success' => true, 'data' => rapikan($artikel)]);
