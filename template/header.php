@@ -15,4 +15,3 @@
 <?php if (!empty($_SESSION['flash'])): ?>
     <?php [$tipe, $pesan] = $_SESSION['flash']; unset($_SESSION['flash']); ?>
     <div class="alert <?= $tipe === 'ok' ? 'ok' : 'gagal' ?>"><?= e($pesan) ?></div>
-<?php endif; ?>
