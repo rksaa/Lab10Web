@@ -1,4 +1,4 @@
-<<?php defined('APP') or exit('Akses langsung tidak diizinkan.'); ?>
+<?php defined('APP') or exit('Akses langsung tidak diizinkan.'); ?>
 <nav>
     <a class="<?= $module === 'barang' ? 'active' : '' ?>" href="<?= BASE_URL ?>/barang/index">Data Barang</a>
     <a class="<?= $module === 'artikel' && !in_array($page, ['tambah', 'api-demo'], true) ? 'active' : '' ?>" href="<?= BASE_URL ?>/artikel/index">Daftar Artikel</a>
